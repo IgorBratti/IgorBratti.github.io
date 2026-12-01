@@ -1037,7 +1037,7 @@
   // -------------------------------------------------------------------------
   // Alerts
   // -------------------------------------------------------------------------
-  // sources[x].automation can be one name or a map per business unit: { RH: '...', TRB: '...' }
+  // sources[x].automation can be one name or a map per business unit: { RTL: '...', CRD: '...' }
   function automationFor(src, bu) {
     var a = src && src.automation;
     if (a && typeof a === 'object') return a[bu] || a['*'] || Object.keys(a).map(function (k) { return a[k]; }).join(' / ');
