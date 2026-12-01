@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journey Observatory · Estudo de caso · Igor Bratti</title>
+  <meta name="description" content="Journey Observatory: painel operacional para Salesforce Marketing Cloud, feito com Data Views, SQL, Code Resource JSON e CloudPage. Estudo de caso e demo com dados fictícios.">
+  <meta property="og:title" content="Journey Observatory · Estudo de caso">
+  <meta property="og:description" content="Jornadas, performance de e-mail, motivos de bounce, execuções de automação e alertas de várias BUs, numa CloudPage só.">
+  <meta property="og:image" content="https://igorbratti.github.io/journey-observatory/assets/pt/journeys.png">
+  <link rel="alternate" hreflang="en" href="https://igorbratti.github.io/journey-observatory/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c48a1c'/%3E%3Cpath d='M8 22a8 8 0 0 1 16 0' fill='none' stroke='%230f3157' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='22' r='2.6' fill='%230f3157'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #121a24; --muted: #56616f; --faint: #8b95a2; --line: #e4e7eb; --paper: #fbfaf7; --card: #ffffff;
+      --navy: #0f3157; --navy-2: #1c5a96; --gold: #c48a1c;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--navy-2); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 760px; }
+
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .mono-mark { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--navy); color: #f1cf8a; font-weight: 800; font-size: 14px; text-decoration: none; }
+    header.top nav { display: flex; gap: 22px; }
+    header.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+    header.top nav a:hover { color: var(--ink); }
+
+    .hero { padding: 56px 0 40px; }
+    .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -.035em; margin: 12px 0 14px; }
+    .hero .lede { max-width: 720px; color: var(--muted); font-size: 19px; margin: 0 0 26px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; }
+    .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn.primary:hover { background: #0b2643; }
+    .note { font-size: 14px; color: var(--faint); }
+
+    .hero-shot { margin-top: 36px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(15,49,87,.14); }
+    .hero-shot img { display: block; width: 100%; }
+
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 0; }
+    .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .fact strong { display: block; font-size: 22px; letter-spacing: -.01em; color: var(--navy); }
+    .fact span { font-size: 14px; color: var(--muted); }
+
+    section { padding: 60px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 14px; }
+    h3 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 6px; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    .feature { display: grid; grid-template-columns: 1fr 1.35fr; gap: 32px; align-items: center; margin: 40px 0; }
+    .feature.flip { grid-template-columns: 1.35fr 1fr; }
+    .feature.flip .copy { order: 2; }
+    .feature .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(15,49,87,.10); background: var(--card); }
+    .feature .shot img { display: block; width: 100%; }
+    .feature ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
+    .feature li { margin-bottom: 4px; }
+    .label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-2); }
+
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 26px 0 10px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; position: relative; }
+    .step .n { font-family: var(--mono); font-size: 12px; color: var(--gold); }
+    .step strong { display: block; font-size: 15.5px; margin: 4px 0 4px; }
+    .step span { font-size: 14px; color: var(--muted); line-height: 1.5; display: block; }
+    .step:not(:last-child)::after { content: "\2192"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: var(--faint); font-weight: 700; }
+
+    .decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .decision { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .decision p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .tags span { font-family: var(--mono); font-size: 12.5px; background: #eef2f7; color: var(--navy); border-radius: 5px; padding: 3px 9px; }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0 60px; }
+    footer p { color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .feature, .feature.flip { grid-template-columns: 1fr; }
+      .feature.flip .copy { order: 0; }
+      .flow { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { content: "\2193"; right: 50%; top: auto; bottom: -15px; transform: none; }
+      .decisions { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mono-mark" href="../../" aria-label="Igor Bratti, portfólio">IB</a>
+      <nav>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="../app/?lang=pt">Demo</a>
+        <a href="../../">Portfólio</a>
+        <a href="../" lang="en" title="View in English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="kicker">Estudo de caso · Salesforce Marketing Cloud</div>
+      <h1>Journey Observatory</h1>
+      <p class="lede">Uma CloudPage que mostra todas as jornadas e suas versões, a performance de e-mail por período, por que os e-mails voltam, como as automações estão rodando e o que precisa de atenção, juntando várias BUs. Feita só com Data Views, então funciona em qualquer conta do Marketing Cloud.</p>
+      <div class="links">
+        <a class="btn primary" href="../app/?lang=pt">Abrir a demo</a>
+        <span class="note">Dados fictícios (Igor Bank). A demo entra com um usuário de demonstração.</span>
+      </div>
+      <div class="hero-shot"><img src="../assets/pt/journeys.png" alt="Inventário de jornadas com cards de status, filtros e a lista de jornadas"></div>
+      <div class="facts">
+        <div class="fact"><strong>4 visões</strong><span>Jornadas, performance, automações e alertas</span></div>
+        <div class="fact"><strong>13 regras de alerta</strong><span>Mais uma lista de limpeza não urgente</span></div>
+        <div class="fact"><strong>Só Data Views</strong><span>Sem installed package e sem chave de API</span></div>
+        <div class="fact"><strong>Só leitura</strong><span>Nunca altera jornada nem contato</span></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap narrow">
+        <h2>O problema</h2>
+        <p class="muted">O Journey Builder mostra uma jornada por vez. Com centenas de jornadas e várias BUs, perguntas simples tomam uma tarde: quais jornadas estão no ar e em qual versão, qual e-mail parou de enviar, qual automação falhou de madrugada e por que tantos e-mails voltam. O Intelligence Reports tem os números, mas não a visão operacional, e nada avisa o time quando algo quebra.</p>
+        <p class="muted">Construí o painel primeiro para uma conta real de Marketing Cloud com duas BUs. Esta versão usa uma marca e dados fictícios; os números da versão real foram conferidos com o Intelligence Reports e bateram.</p>
+      </div>
+    </section>
+
+    <section id="funcionalidades">
+      <div class="wrap">
+        <h2>O que ele mostra</h2>
+
+        <div class="feature">
+          <div class="copy">
+            <div class="label">Jornadas</div>
+            <h3>Todas as jornadas, todas as versões</h3>
+            <ul>
+              <li>Cards de status que filtram a lista: ativas, paradas, excluídas, rascunho</li>
+              <li>Busca por jornada, ou por nome, key ou object ID da atividade em todas as versões</li>
+              <li>Histórico de versões e métricas de 30 dias de cada e-mail</li>
+              <li>Exportação em CSV das atividades filtradas</li>
+            </ul>
+          </div>
+          <div class="shot"><img src="../assets/pt/journeys.png" alt="Inventário de jornadas" loading="lazy"></div>
+        </div>
+
+        <div class="feature flip">
+          <div class="copy">
+            <div class="label">Performance</div>
+            <h3>Performance de e-mail por período</h3>
+            <ul>
+              <li>Últimos 30, 14 ou 7 dias, ou ontem, por jornada ou por e-mail</li>
+              <li>Aberturas, cliques, bounces, descadastros e reclamações de spam, contados pela data de envio</li>
+              <li>Taxas acima do limite sinalizadas, só quando há envios suficientes para importar</li>
+              <li>Filtro por remetente</li>
+            </ul>
+          </div>
+          <div class="shot"><img src="../assets/pt/performance.png" alt="Performance de e-mail por jornada" loading="lazy"></div>
+        </div>
+
+        <div class="feature">
+          <div class="copy">
+            <div class="label">Bounces</div>
+            <h3>Por que os e-mails voltam</h3>
+            <ul>
+              <li>Motivos de bounce como o Marketing Cloud classifica, em linguagem simples</li>
+              <li>Abra um motivo para ver as jornadas por trás dele</li>
+              <li>Domínios só onde explicam o problema: erros de digitação, provedores desativados, bloqueios</li>
+              <li>A resposta do próprio provedor, com o e-mail do destinatário mascarado</li>
+            </ul>
+          </div>
+          <div class="shot"><img src="../assets/pt/bounce.png" alt="Motivos de bounce com jornadas e domínios" loading="lazy"></div>
+        </div>
+
+        <div class="feature flip">
+          <div class="copy">
+            <div class="label">Automações</div>
+            <h3>30 dias de execuções num relance</h3>
+            <ul>
+              <li>Uma linha por automação, um quadrado por dia: completa, pulada, com falha, rodando</li>
+              <li>Falhas primeiro, com o passo que falhou e a mensagem de erro</li>
+              <li>Agendamento deduzido do histórico; lentidão e atraso detectados</li>
+            </ul>
+          </div>
+          <div class="shot"><img src="../assets/pt/automations.png" alt="Grade de execuções de automação" loading="lazy"></div>
+        </div>
+
+        <div class="feature">
+          <div class="copy">
+            <div class="label">Alertas</div>
+            <h3>O que precisa de atenção hoje</h3>
+            <ul>
+              <li>Automações com falha ou falhando de novo, execuções puladas, queries perto do limite de 30 minutos</li>
+              <li>Taxas de bounce, descadastro e reclamação acima do limite; bloqueio de provedor por domínio</li>
+              <li>Jornadas que pararam de enviar; rascunhos esquecidos sobre uma versão ativa; dados do painel desatualizados</li>
+              <li>Agrupados por regra, cada item a um clique da linha certa</li>
+            </ul>
+          </div>
+          <div class="shot"><img src="../assets/pt/alerts.png" alt="Alertas agrupados por regra" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="wrap">
+        <h2>Como funciona</h2>
+        <p class="muted">Tudo roda dentro do Marketing Cloud. Nada sai da conta.</p>
+        <div class="flow">
+          <div class="step"><span class="n">01</span><strong>Data Views</strong><span>Jornadas, atividades, envios, aberturas, cliques, bounces, descadastros, reclamações, execuções de automação</span></div>
+          <div class="step"><span class="n">02</span><strong>SQL diário</strong><span>O Automation Studio transforma milhões de eventos em poucos milhares de linhas</span></div>
+          <div class="step"><span class="n">03</span><strong>Data Extensions</strong><span>Cada BU grava a sua parte; a principal junta tudo pelos DEs do Shared</span></div>
+          <div class="step"><span class="n">04</span><strong>API JSON</strong><span>Um Code Resource que só entrega visões fixas, de leitura, para uma sessão válida</span></div>
+          <div class="step"><span class="n">05</span><strong>CloudPage</strong><span>Login no servidor; um app JavaScript sem bibliotecas monta o painel</span></div>
+        </div>
+
+        <div class="decisions">
+          <div class="decision"><h3>Só Data Views</h3><p>Sem installed package, sem client ID ou secret guardado em lugar nenhum. Qualquer conta consegue rodar, e as queries são toda a integração.</p></div>
+          <div class="decision"><h3>Evento ligado ao envio exato</h3><p>Cada abertura, clique, bounce e descadastro é ligado ao seu envio por job, lista, lote e assinante, contado uma vez e atribuído à data de envio, do mesmo jeito que o Intelligence Reports faz.</p></div>
+          <div class="decision"><h3>Feito para os limites da CloudPage</h3><p>A API lê em lotes e para depois de 12 segundos, devolvendo um ponto de continuação, então DEs grandes carregam sem estourar o tempo da requisição. A página limita as chamadas e tenta de novo quando recebe 429.</p></div>
+          <div class="decision"><h3>Seguro por padrão</h3><p>Senhas com hash e salt, tokens de sessão aleatórios guardados no servidor, cookies HttpOnly, sem cache nem embutir em outro site, saída escapada e uma API que não pode ser apontada para outro Data Extension.</p></div>
+          <div class="decision"><h3>Descreve, não prescreve</h3><p>Os alertas dizem o que aconteceu e onde olhar. O painel mostra a resposta do próprio provedor em vez de adivinhar um diagnóstico.</p></div>
+          <div class="decision"><h3>Leve para a conta</h3><p>As queries rodam uma vez por dia, em poucos minutos. Abrir a página só lê DEs prontos; filtros e abas funcionam no navegador.</p></div>
+        </div>
+
+        <div class="tags"><span>SQL</span><span>Data Views</span><span>Automation Studio</span><span>AMPscript</span><span>SSJS</span><span>WSProxy</span><span>Code Resource</span><span>CloudPages</span><span>JavaScript</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap narrow">
+        <h2>Experimente</h2>
+        <p class="muted">A demo é o mesmo front-end que roda na CloudPage, lendo dados fictícios de arquivos estáticos em vez da API. O SQL, a CloudPage e a API ficam privados; posso mostrá-los numa conversa.</p>
+        <div class="links"><a class="btn primary" href="../app/?lang=pt">Abrir a demo</a><a class="btn" href="../../#contact">Fale comigo</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Journey Observatory · © 2026 Igor Bratti. Marca e dados fictícios.</p>
+      <a href="../../">← Voltar ao portfólio</a>
+    </div>
+  </footer>
+</body>
+</html>

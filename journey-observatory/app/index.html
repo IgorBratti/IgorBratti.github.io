@@ -14,7 +14,10 @@
   <!-- Demo mode: static JSON from /data. In Marketing Cloud, the CloudPage prints
        mode 'sfmc', the API URL and the signed-in user instead. -->
   <script>
-    window.JO_CONFIG = { mode: 'demo', dataPath: '../data/', brand: 'Igor Bank', tz: 'BRT' };
+    // ?lang=pt opens the demo in Portuguese; without it, English
+    var JO_LANG = /[?&]lang=pt/i.test(location.search) ? 'pt-BR' : 'en';
+    document.documentElement.lang = JO_LANG;
+    window.JO_CONFIG = { mode: 'demo', dataPath: '../data/', brand: 'Igor Bank', tz: 'BRT', lang: JO_LANG };
   </script>
   <script src="app.js"></script>
 </body>
