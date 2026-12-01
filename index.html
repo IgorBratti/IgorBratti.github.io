@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igor Bratti · Salesforce Marketing Cloud Specialist</title>
+  <meta name="description" content="Igor Bratti, Senior Salesforce Marketing Cloud specialist. Portfolio projects: Journey Observatory and the SFMC Handbook.">
+  <meta property="og:title" content="Igor Bratti · Salesforce Marketing Cloud Specialist">
+  <meta property="og:description" content="Journey Builder, Automation Studio, CloudPages, AMPscript, SSJS and SQL. Portfolio projects and contact.">
+  <meta property="og:image" content="https://igorbratti.github.io/assets/journey-observatory.png">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3157'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23f1cf8a' text-anchor='middle'%3EIB%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #121a24; --muted: #56616f; --faint: #8b95a2; --line: #e4e7eb; --paper: #fbfaf7; --card: #ffffff;
+      --navy: #0f3157; --navy-2: #1c5a96; --gold: #c48a1c;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--navy-2); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .mono-mark { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--navy); color: #f1cf8a; font-weight: 800; font-size: 14px; letter-spacing: .5px; text-decoration: none; }
+    header.top nav { display: flex; gap: 22px; }
+    header.top nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+    header.top nav a:hover { color: var(--ink); }
+
+    .hero { padding-top: 72px; padding-bottom: 64px; }
+    .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 { font-size: clamp(44px, 7vw, 80px); line-height: 1; letter-spacing: -.035em; margin: 14px 0 10px; }
+    .hero .role { font-size: clamp(20px, 2.6vw, 26px); color: var(--navy); font-weight: 600; margin: 0 0 22px; letter-spacing: -.01em; }
+    .hero .lede { max-width: 700px; color: var(--muted); font-size: 18.5px; margin: 0 0 26px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 14px; color: var(--ink); }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #18a03a; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; }
+    .btn:hover { border-color: #c9cfd7; }
+    .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn.primary:hover { background: #0b2643; }
+    .btn svg { width: 17px; height: 17px; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+    h2 { font-size: 30px; letter-spacing: -.02em; margin: 0; }
+    .sec-head p { margin: 0; color: var(--muted); }
+
+    .project { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+    .project .shot { background: #0f3157; padding: 26px 0 0 26px; display: flex; align-items: flex-start; overflow: hidden; min-height: 300px; }
+    .project .shot img { width: 165%; max-width: none; display: block; border-radius: 8px 0 0 0; box-shadow: 0 -6px 30px rgba(0,0,0,.25); }
+    .project .shot.text { padding: 36px; align-items: center; background: linear-gradient(160deg, #10263f, #0f3157); color: #dbe6f3; }
+    .toc { font-family: var(--mono); font-size: 15px; line-height: 2.1; width: 100%; }
+    .toc span { color: #f1cf8a; margin-right: 10px; }
+    .project .info { padding: 28px; display: flex; flex-direction: column; }
+    .project .label { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-2); }
+    .project h3 { font-size: 26px; letter-spacing: -.02em; margin: 6px 0 10px; }
+    .project p { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+    .project ul { margin: 0 0 18px; padding-left: 18px; font-size: 15.5px; }
+    .project li { margin-bottom: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .tags span { font-family: var(--mono); font-size: 12px; background: #eef2f7; color: var(--navy); border-radius: 5px; padding: 3px 8px; }
+    .project .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+    .project .actions .btn { height: 40px; font-size: 14.5px; }
+
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .skill h4 { margin: 0 0 8px; font-size: 15px; }
+    .skill p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+    .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cert { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .cert .seal { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #e9f1fb; color: var(--navy-2); }
+    .cert strong { display: block; font-size: 15.5px; line-height: 1.3; }
+    .cert span { font-size: 13.5px; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 56px 0 64px; }
+    footer h2 { margin-bottom: 10px; }
+    footer p { color: var(--muted); margin: 0 0 22px; max-width: 620px; }
+    .fine { margin-top: 40px; font-size: 13.5px; color: var(--faint); }
+
+    @media (max-width: 860px) {
+      .project { grid-template-columns: 1fr; }
+      .project .shot { min-height: 0; }
+      .grid4 { grid-template-columns: 1fr 1fr; }
+      .certs { grid-template-columns: 1fr; }
+      header.top nav { gap: 16px; }
+    }
+    @media (max-width: 520px) {
+      .grid4 { grid-template-columns: 1fr; }
+      header.top nav a.hide-sm { display: none; }
+      .hero { padding-top: 40px; }
+      .project .shot img { width: 220%; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mono-mark" href="#" aria-label="Igor Bratti, home">IB</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a class="hide-sm" href="#skills">Skills</a>
+      <a class="hide-sm" href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="kicker">Salesforce Marketing Cloud · Marketing Automation</div>
+    <h1>Igor Bratti</h1>
+    <p class="role">Senior Salesforce Marketing Cloud Specialist</p>
+    <p class="lede">I design, build and run always-on, multichannel journeys in Marketing Cloud Engagement, from the SQL that feeds them to the CloudPages and code around them. Five years in CRM and digital marketing, three-plus hands-on with Marketing Cloud in multi-BU Enterprise accounts, for B2B and B2C audiences.</p>
+    <div class="meta">
+      <span class="pill"><span class="dot" aria-hidden="true"></span>Open to remote full-time or contract roles</span>
+      <span class="pill">Brazil · UTC−3</span>
+      <span class="pill">3× Salesforce certified</span>
+      <span class="pill">English · Portuguese</span>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/igor-bratti/">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a>
+      <a class="btn" href="mailto:igorbrattidev@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      <a class="btn" href="https://www.salesforce.com/trailblazer/igor-bratti">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Trailblazer</a>
+      <a class="btn" href="https://github.com/IgorBratti">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2>Projects</h2><p>Built with fictional data.</p></div>
+
+      <article class="project">
+        <div class="shot"><img src="assets/journey-observatory.png" alt="Journey Observatory dashboard showing the journey inventory" loading="lazy"></div>
+        <div class="info">
+          <div class="label">CloudPage · Data Views · Security</div>
+          <h3>Journey Observatory</h3>
+          <p>An operational dashboard for Marketing Cloud teams: every journey and version, email performance by period, bounce reasons, automation runs and alerts, across business units, on one secured CloudPage.</p>
+          <ul>
+            <li>Daily SQL pipelines from journey, tracking and automation Data Views</li>
+            <li>Server-side sign-in with salted hashes and HttpOnly sessions</li>
+            <li>Read-only JSON Code Resource API and a dependency-free JavaScript front end</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>AMPscript</span><span>SSJS</span><span>WSProxy</span><span>JavaScript</span></div>
+          <div class="actions">
+            <a class="btn primary" href="journey-observatory/">Case study</a>
+            <a class="btn" href="journey-observatory/app/">Live demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot text">
+          <div class="toc" aria-hidden="true">
+            <div><span>01</span>AMPscript</div>
+            <div><span>02</span>Server-Side JavaScript · WSProxy</div>
+            <div><span>03</span>SQL &amp; Data Views</div>
+            <div><span>04</span>Emails &amp; deliverability</div>
+            <div><span>05</span>CloudPages &amp; security</div>
+            <div><span>06</span>REST &amp; SOAP APIs</div>
+            <div><span>07</span>Journey Builder · Automation Studio</div>
+            <div><span>08</span>Playbooks · Field notes</div>
+          </div>
+        </div>
+        <div class="info">
+          <div class="label">Reference · Guides · Code library</div>
+          <h3>SFMC Handbook</h3>
+          <p>A practical reference for Marketing Cloud developers: lookup tables, guides that explain how things work, and copy-ready code built the way I build it in production.</p>
+          <ul>
+            <li>Data View fields, joins, time zones and ready-to-run queries</li>
+            <li>CloudPages with signed links, consent and real unsubscribe logging</li>
+            <li>Playbooks for journey launches, contact cleanup and automation alerts</li>
+          </ul>
+          <div class="tags"><span>AMPscript</span><span>SSJS</span><span>SQL</span><span>HTML email</span><span>REST/SOAP</span></div>
+          <div class="actions">
+            <a class="btn primary" href="sfmc-handbook/">Open the handbook</a>
+            <a class="btn" href="https://github.com/IgorBratti/sfmc-handbook">Code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>What I work with</h2></div>
+      <div class="grid4">
+        <div class="skill"><h4>Marketing Cloud Engagement</h4><p>Journey Builder, Automation Studio, Email Studio, Contact Builder, Content Builder, CloudPages, MobileConnect, MobilePush, Marketing Cloud Connect.</p></div>
+        <div class="skill"><h4>Code &amp; data</h4><p>SQL and Data Views, AMPscript, SSJS and WSProxy, REST and SOAP APIs, HTML, CSS, JavaScript, Python.</p></div>
+        <div class="skill"><h4>Personalization &amp; AI</h4><p>Marketing Cloud Personalization, Einstein Send Time Optimization, Engagement Scoring and Frequency, Content Selection.</p></div>
+        <div class="skill"><h4>Channels &amp; delivery</h4><p>Email, WhatsApp, SMS, push, in-app, web. Sender authentication, IP warming, SPF/DKIM/DMARC, LGPD.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="sec-head"><h2>Certifications</h2><p><a href="https://www.salesforce.com/trailblazer/igor-bratti">Verify on Trailblazer</a></p></div>
+      <div class="certs">
+        <div class="cert"><span class="seal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span><div><strong>Marketing Cloud Engagement Developer</strong><span>Salesforce</span></div></div>
+        <div class="cert"><span class="seal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span><div><strong>Marketing Cloud Engagement Administrator</strong><span>Salesforce</span></div></div>
+        <div class="cert"><span class="seal" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span><div><strong>Marketing Cloud Email Specialist</strong><span>Salesforce</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Looking for someone to build, fix or scale your Marketing Cloud setup? Send me a message.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:igorbrattidev@gmail.com">igorbrattidev@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/igor-bratti/">LinkedIn</a>
+      <a class="btn" href="https://github.com/IgorBratti">GitHub</a>
+    </div>
+    <div class="fine">© 2026 Igor Bratti. Project data is fictional; no client data or code is published here.</div>
+  </div>
+</footer>
+
+</body>
+</html>
